@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICT Live Lab VR</title>
+<meta name="claude:search" content="ICT Live Lab VR is a WebXR training game for Meta Quest with three games: assembling a desktop computer, building and configuring a small-office network (router, firewall, PoE switch, server, CCTV, Wi-Fi, printer, door access, IP addresses, DHCP and DNS), and a knowledge quiz with mixed question styles. Players enter their name, age and class, walk around the rooms, click info labels, give feedback and download a PDF certificate. Created by Omar and Yahya at BISAD 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#eef2f6;--mute:#9fb0c0;--acc:#3ddc84}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#15181d;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+canvas{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hud{position:fixed;left:16px;top:14px;max-width:min(440px,calc(100vw - 32px));padding:12px 16px;border-radius:14px;background:rgba(10,13,18,.78);backdrop-filter:blur(6px);pointer-events:none}
+#hud h1{margin:0 0 2px;font-size:20px;line-height:1.15;font-weight:800}
+#hud p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+#hud b{color:var(--ink)}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#15181d;font-size:18px;color:var(--mute);z-index:5}
+</style>
+<div id="load">Loading the 3D workshop…</div>
+<div id="hud">
+  <h1>ICT Live Lab VR <small style="font-size:13px;color:#9fb0c0;font-weight:600">VR03a</small></h1>
+  <p><b>Quest 2:</b> press Enter VR. Point and pull the trigger to pick, grab and click. Walk with the left thumbstick, turn with the right one, and press A or X to bring the panel to you.</p>
+  <p><b>Computer:</b> click to pick and place. Walk with W A S D, drag to look around, press P to bring the panel to you. Click any label with an ⓘ to learn about it, then open its “IP &amp; commands” tab.</p>
+  <p class="credit">Created by Omar &amp; Yahya @BISAD 2026</p>
+  <p id="xrnote"></p>
+</div>
+<style>
+#hud .credit{color:#3ddc84;font-weight:600}
+#cert{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(8,11,15,.82);padding:16px}
+#cert[hidden]{display:none}
+#cert .box{background:#11161d;border-radius:18px;padding:18px;max-width:min(980px,100%);width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#cert h2{margin:0 0 10px;font-size:22px}
+#cert img{width:100%;height:auto;border-radius:8px;display:block;background:#fff}
+#cert .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+#cert button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid #3a4656;background:#1c232c;color:#eef2f6;cursor:pointer}
+#cert button.pri{background:#3ddc84;border-color:#3ddc84;color:#06210f}
+#cert button:focus-visible{outline:3px solid #5fc8ff;outline-offset:2px}
+#certStatus{color:#9fb0c0;font-size:14px}
+</style>
+<div id="cert" hidden role="dialog" aria-modal="true" aria-labelledby="certTitle">
+  <div class="box">
+    <h2 id="certTitle">Your ICT Live Lab certificate</h2>
+    <img id="certImg" alt="Certificate preview">
+    <div class="row">
+      <button id="certDl" class="pri">Download PDF</button>
+      <button id="certClose">Back to the game</button>
+      <span id="certStatus" aria-live="polite"></span>
+    </div>
+    <p id="certNote" style="color:#7d8894;font-size:13px;margin:10px 0 0">Page 2 of the PDF holds your results and feedback. Your details stay on this device. To keep playing in VR, press Enter VR again.</p>
+  </div>
+</div>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
